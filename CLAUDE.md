@@ -17,7 +17,7 @@ starts with the next Claude Opus) actually slows anyone down, using public data 
 4. **Kill rule.** A metric that is all noise after about 3 monthly pulls gets
    dropped (moved to `docs/garbage.md` with the reason), not tweaked until it
    says something. Source: `docs/decisions.md` D5.
-5. **Alerts go to her phone (ntfy), never email.** Source: `docs/decisions.md` D6.
+5. **Alerts go to her phone through Pushover, one alarm per problem. Never email, never ntfy.** Source: `docs/decisions.md` D6.
 
 ## Where things live
 

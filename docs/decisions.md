@@ -24,9 +24,12 @@ unblocked topics (RL, GPU kernels) and the overall cs.CL total.
 **D5 (Dec 20, 2026): Kill rule.** About 3 monthly pulls of pure noise and a
 metric goes to `docs/garbage.md`. Unhelpful or uninteresting is a fine reason.
 
-**D6 (Dec 20, 2026): Alerts.** A failed run sends an ntfy push (secret
-`NTFY_TOPIC`). Contingency: the job runs on the 1st and again on the 8th; the
-8th run only does work if the 1st didn't finish.
+**D6 (Dec 20, 2026; changed same day): Alerts.** A failed run sends one
+Pushover push (secrets `PUSHOVER_APP_TOKEN`, `PUSHOVER_USER_KEY`). Not ntfy:
+she moved her alarms to Pushover on Dec 15 and wants one problem = one alarm.
+No email. Contingency: the job runs on the 1st and again on the 8th; the 8th run
+only does work if the 1st didn't finish. No second alarm road: this is a
+monthly, low-risk job, and a missed alert still leaves a red X on the run.
 
 **D7 (Dec 20, 2026): Manual pieces for now.** Benchmark scores (metric 3) and
 Epoch efficiency estimates (metric 5) have no stable free feed, so they're

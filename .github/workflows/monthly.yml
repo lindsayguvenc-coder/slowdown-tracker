@@ -47,17 +47,23 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "data: monthly pull $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
           git push
 
-      - name: Push alert to phone on failure
+      - name: Pushover alert to phone on failure
         if: failure()
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+          PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
         run: |
-          if [ -z "$NTFY_TOPIC" ]; then
-            echo "::error::Run failed and NTFY_TOPIC secret is not set, so no phone alert was sent."
+          if [ -z "$PUSHOVER_APP_TOKEN" ] || [ -z "$PUSHOVER_USER_KEY" ]; then
+            echo "::error::Run failed and the Pushover secrets are not set, so no phone alert was sent."
             exit 1
           fi
-          curl -fsS -H "Title: slowdown-tracker run failed" -H "Priority: default" \
-            -d "Monthly pull had a failure. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            "https://ntfy.sh/$NTFY_TOPIC"
+          curl -fsS https://api.pushover.net/1/messages.json \
+            --form-string "token=$PUSHOVER_APP_TOKEN" \
+            --form-string "user=$PUSHOVER_USER_KEY" \
+            --form-string "title=slowdown-tracker run failed" \
+            --form-string "message=Monthly pull had a failure." \
+            --form-string "url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --form-string "url_title=Open the run"
