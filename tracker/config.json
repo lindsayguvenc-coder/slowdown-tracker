@@ -1,0 +1,50 @@
+{
+  "months_back": 24,
+  "block_start": null,
+  "arxiv": {
+    "category": "(cat:cs.CL OR cat:cs.LG)",
+    "queries": {
+      "blocked_pretraining": "(abs:pretraining OR abs:\"pre-training\") AND abs:\"language model\"",
+      "blocked_tokenizer": "abs:tokenizer OR abs:tokenization",
+      "blocked_architecture": "abs:architecture AND abs:\"language model\"",
+      "blocked_optimizer": "abs:optimizer AND abs:\"language model\"",
+      "blocked_scaling": "abs:\"scaling law\" OR abs:\"scaling laws\"",
+      "control_rl": "abs:\"reinforcement learning\" AND abs:\"language model\"",
+      "control_kernels": "abs:kernel AND abs:GPU",
+      "denominator_cs_cl_all": "cat:cs.CL"
+    },
+    "pause_seconds": 3.5
+  },
+  "hf": {
+    "orgs": {
+      "deepseek-ai": "CN",
+      "Qwen": "CN",
+      "zai-org": "CN",
+      "moonshotai": "CN",
+      "MiniMaxAI": "CN",
+      "stepfun-ai": "CN",
+      "internlm": "CN",
+      "meta-llama": "US",
+      "google": "US",
+      "allenai": "US",
+      "microsoft": "US",
+      "nvidia": "US",
+      "openai": "US",
+      "HuggingFaceTB": "other",
+      "mistralai": "other",
+      "EleutherAI": "US"
+    },
+    "pipeline_tags": ["text-generation", "image-text-to-text", null]
+  },
+  "github": {
+    "repos": [
+      "karpathy/nanoGPT",
+      "karpathy/nanochat",
+      "pytorch/torchtitan",
+      "NVIDIA/Megatron-LM",
+      "EleutherAI/gpt-neox",
+      "huggingface/nanotron"
+    ],
+    "search_pause_seconds": 2.5
+  }
+}
