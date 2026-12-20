@@ -1,0 +1,33 @@
+# Decisions
+
+**D1 (Dec 20, 2026): What this is for.**
+Anthropic's Dec 18 post blocks Claude help with LLM pretraining (data, tokenizers,
+architectures, optimizers, scaling) at all model sizes, starting with the next
+Opus. Its own research models are exempt. It gives no measure of success, no
+target, and no end date. This repo watches public data for a pattern after the
+block starts. What would count as evidence: a bend in the blocked-topic curves
+that the unblocked control curves don't show.
+
+**D2 (Dec 20, 2026): Public data only.** arXiv, Hugging Face, GitHub, published
+estimates (Epoch AI). Nothing private.
+
+**D3 (Dec 20, 2026): Freeze a baseline.** The "before" has to be captured
+before the next Opus ships, or it's gone. The first pull backfills 24 months.
+When the next Opus ships, set `block_start` in `tracker/config.json`; the next
+run copies everything into `data/baseline/`, and code refuses to write there
+afterward.
+
+**D4 (Dec 20, 2026): No control group, so no proof.** Nobody else is blocking
+anything, so any bend could have other causes. Built-in comparisons instead:
+unblocked topics (RL, GPU kernels) and the overall cs.CL total.
+
+**D5 (Dec 20, 2026): Kill rule.** About 3 monthly pulls of pure noise and a
+metric goes to `docs/garbage.md`. Unhelpful or uninteresting is a fine reason.
+
+**D6 (Dec 20, 2026): Alerts.** A failed run sends an ntfy push (secret
+`NTFY_TOPIC`). Contingency: the job runs on the 1st and again on the 8th; the
+8th run only does work if the 1st didn't finish.
+
+**D7 (Dec 20, 2026): Manual pieces for now.** Benchmark scores (metric 3) and
+Epoch efficiency estimates (metric 5) have no stable free feed, so they're
+hand-entered CSVs until a feed turns up.
