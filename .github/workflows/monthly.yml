@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: monthly-pull
@@ -45,6 +46,14 @@ jobs:
             args="$args --only=${{ inputs.only || 'all' }}"
           fi
           python3 tracker/run_all.py $args
+
+      - name: Check the daily Opus watch is still running (3 days)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+          PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
+        run: python3 tracker/check_runs.py opus-watch.yml 3
 
       - name: Save data (even after a partial run)
         if: always()

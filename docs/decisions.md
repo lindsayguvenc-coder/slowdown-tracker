@@ -57,3 +57,16 @@ because a run only re-pulls months it doesn't have plus the newest two.
 directly, and the block hits all model sizes, so students and hobbyists may
 feel it first. Lindsay chose monthly new-fork counts for nanoGPT and nanochat
 over counting every small Hugging Face upload (millions, mostly noise).
+
+**D12 (Dec 21, 2026): A watcher for the next Opus.** Lindsay's call: a
+Parking Lot row alone would be forgotten, since it waits on Anthropic, not a
+date. `opus-watch.yml` runs daily, reads Anthropic's public models page
+(platform.claude.com/docs/en/models/overview.md, no key, no AI) and compares
+its Opus names with `config.json` → `opus_watch.known`. A new one sends a
+Pushover push linking the Parking Lot row (Later tab, row 19), daily, until
+`block_start` is set. Can't read the page (or no Opus names on it) 3 days
+running: a push says so. The two jobs watch each other: the watcher pushes if
+the monthly pull has no good run in 40 days, the monthly pull pushes if the
+watcher has none in 3. One problem, one push. When the next Opus ships, add it
+to `known` in the same PR that sets `block_start`. Caveat: the name must
+start with "Opus"; a differently named model wouldn't be caught.

@@ -27,4 +27,5 @@ starts with the next Claude Opus) actually slows anyone down, using public data 
 - Settings you can change (queries, orgs, repos, dates): `tracker/config.json`
 - Data: `data/*.csv` (live), `data/baseline/` (frozen before-snapshot)
 - Last run status: `data/last_run.json`
+- The next-Opus watcher: `tracker/opus_watch.py`, `.github/workflows/opus-watch.yml`, state in `data/opus_watch.json` (D12)
 - The prompt probe (metric 6) lives in the agent-qc-monitor repo, not here.
