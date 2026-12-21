@@ -1,12 +1,12 @@
 {
   "all_ok": true,
   "month": "2026-12",
-  "only": "arxiv",
-  "ran_at": "2026-12-21T02:09:43Z",
+  "only": "forks",
+  "ran_at": "2026-12-21T16:33:21Z",
   "sources": {
-    "arxiv": {
+    "forks": {
       "ok": true,
-      "rows": 400
+      "rows": 50
     }
   }
 }
