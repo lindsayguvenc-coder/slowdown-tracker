@@ -111,7 +111,15 @@ def http_get(url, headers=None, tries=4):
                 return r.read().decode("utf-8"), dict(r.headers)
         except urllib.error.HTTPError as e:
             last = e
-            if e.code in (403, 429, 500, 502, 503, 504):
+            if e.code == 429:
+                # Rate-limited: honor Retry-After if given, else wait a full minute or more.
+                try:
+                    wait = int(e.headers.get("Retry-After", "0"))
+                except (TypeError, ValueError):
+                    wait = 0
+                time.sleep(max(wait, 60 * (attempt + 1)))
+                continue
+            if e.code in (403, 500, 502, 503, 504):
                 time.sleep(10 * (attempt + 1))
                 continue
             raise
