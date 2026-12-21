@@ -2,17 +2,40 @@
   "months_back": 24,
   "block_start": null,
   "arxiv": {
-    "category": "(cat:cs.CL OR cat:cs.LG)",
+    "categories": [
+      "cs.CL",
+      "cs.LG"
+    ],
     "queries": {
-      "blocked_pretraining": "(abs:pretraining OR abs:\"pre-training\") AND abs:\"language model\"",
-      "blocked_tokenizer": "abs:tokenizer OR abs:tokenization",
-      "blocked_architecture": "abs:architecture AND abs:\"language model\"",
-      "blocked_optimizer": "abs:optimizer AND abs:\"language model\"",
-      "blocked_scaling": "abs:\"scaling law\" OR abs:\"scaling laws\"",
-      "control_rl": "abs:\"reinforcement learning\" AND abs:\"language model\"",
-      "control_kernels": "abs:kernel AND abs:GPU",
-      "denominator_cs_cl_all": "cat:cs.CL"
+      "blocked_pretraining": [
+        "abs:pretraining",
+        "abs:\"language model\""
+      ],
+      "blocked_tokenizer": [
+        "abs:tokenizer"
+      ],
+      "blocked_architecture": [
+        "abs:architecture",
+        "abs:\"language model\""
+      ],
+      "blocked_optimizer": [
+        "abs:optimizer",
+        "abs:\"language model\""
+      ],
+      "blocked_scaling": [
+        "abs:\"scaling law\""
+      ],
+      "control_rl": [
+        "abs:\"reinforcement learning\"",
+        "abs:\"language model\""
+      ],
+      "control_kernels": [
+        "abs:kernel",
+        "abs:GPU"
+      ],
+      "denominator_all": []
     },
+    "note": "Each query is a list of terms joined with AND, run once per category. No ORs or brackets: arXiv's API returned server errors on nested queries (Dec 20 2026).",
     "pause_seconds": 3.5
   },
   "hf": {
@@ -34,7 +57,11 @@
       "mistralai": "other",
       "EleutherAI": "US"
     },
-    "pipeline_tags": ["text-generation", "image-text-to-text", null]
+    "pipeline_tags": [
+      "text-generation",
+      "image-text-to-text",
+      null
+    ]
   },
   "github": {
     "repos": [

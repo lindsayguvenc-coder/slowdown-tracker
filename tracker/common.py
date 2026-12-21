@@ -14,6 +14,14 @@ BASELINE = os.path.join(DATA, "baseline")
 USER_AGENT = "slowdown-tracker (github.com/lindsayguvenc-coder/slowdown-tracker)"
 
 
+class Partial(Exception):
+    """Some of a source's pulls failed; `rows` holds what did work, so it still gets saved."""
+
+    def __init__(self, rows, message):
+        super().__init__(message)
+        self.rows = rows
+
+
 def load_config():
     with open(os.path.join(ROOT, "tracker", "config.json")) as f:
         return json.load(f)

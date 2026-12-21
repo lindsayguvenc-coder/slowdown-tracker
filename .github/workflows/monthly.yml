@@ -10,6 +10,11 @@ on:
         description: "Pull even if this month already ran OK"
         type: boolean
         default: true
+      only:
+        description: "Rerun just one source"
+        type: choice
+        options: [all, arxiv, hf, github]
+        default: all
 
 permissions:
   contents: write
@@ -34,11 +39,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
-            python3 tracker/run_all.py --force
-          else
-            python3 tracker/run_all.py
+          args=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.force }}" = "true" ]; then args="--force"; fi
+            args="$args --only=${{ inputs.only || 'all' }}"
           fi
+          python3 tracker/run_all.py $args
 
       - name: Save data (even after a partial run)
         if: always()
