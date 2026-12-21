@@ -20,7 +20,7 @@ def build(category, terms, month):
 
 
 def count(q):
-    url = API + "?" + urllib.parse.urlencode({"search_query": q, "max_results": 0})
+    url = API + "?" + urllib.parse.urlencode({"search_query": q, "max_results": 1})
     body, _ = http_get(url)
     m = TOTAL.search(body)
     if not m:

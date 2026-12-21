@@ -41,3 +41,8 @@ terms joined with AND, run once per category. Each run sends one simple test
 query first, so the log shows whether arXiv is down or a query is bad. A
 failed query keeps its old value instead of losing it. Also added a "rerun
 just one source" option to the workflow.
+
+**D9 (Dec 20, 2026): Ask arXiv for 1 result, not 0.** Even the simple test
+query got a server error with max_results=0. arXiv's API forum has a report
+of size-dependent server errors on its newer API, so the count query now asks
+for 1 result (we still read only the total).
