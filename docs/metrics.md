@@ -3,10 +3,11 @@
 Monthly. Months are calendar months, UTC.
 
 ## 1. Paper counts (arXiv) — `data/arxiv.csv`
-Monthly paper counts per query in `config.json` → `arxiv.queries`.
+Monthly paper counts per query in `config.json` → `arxiv.queries`, counted
+separately for cs.CL and cs.LG (not summed, since papers can be in both).
 - Blocked topics: pretraining, tokenizers, architectures, optimizers, scaling laws.
 - Controls (not blocked yet): RL for language models, GPU kernels.
-- Denominator: all cs.CL papers, so overall field growth doesn't look like a change.
+- Denominator: all papers in each category, so overall field growth doesn't look like a change.
 Caveats: keyword matching on abstracts is rough. Papers lag the work by months,
 so this is slow.
 

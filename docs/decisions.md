@@ -34,3 +34,10 @@ monthly, low-risk job, and a missed alert still leaves a red X on the run.
 **D7 (Dec 20, 2026): Manual pieces for now.** Benchmark scores (metric 3) and
 Epoch efficiency estimates (metric 5) have no stable free feed, so they're
 hand-entered CSVs until a feed turns up.
+
+**D8 (Dec 20, 2026): Flat arXiv queries.** The first real run got server
+errors from arXiv on nested queries (brackets and ORs). Queries are now plain
+terms joined with AND, run once per category. Each run sends one simple test
+query first, so the log shows whether arXiv is down or a query is bad. A
+failed query keeps its old value instead of losing it. Also added a "rerun
+just one source" option to the workflow.
