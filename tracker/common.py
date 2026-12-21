@@ -76,6 +76,14 @@ def read_csv(name):
         return list(csv.DictReader(f))
 
 
+def read_json(name):
+    path = os.path.join(DATA, name)
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        return json.load(f)
+
+
 def write_json(name, obj):
     path = os.path.join(DATA, name)
     _guard(path)

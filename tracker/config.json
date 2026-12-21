@@ -77,5 +77,20 @@
       "karpathy/nanoGPT",
       "karpathy/nanochat"
     ]
+  },
+  "opus_watch": {
+    "page": "https://platform.claude.com/docs/en/models/overview.md",
+    "known": [
+      "opus-4",
+      "opus-4-1",
+      "opus-4-5",
+      "opus-4-6",
+      "opus-4-7",
+      "opus-4-8",
+      "opus-5",
+      "opus-5-5"
+    ],
+    "row_link": "https://claude.ai/artifact/1areNwQuJwy5kA5rtN7e2v#sheet-sht_ngwajaznnd.0~B19-B19",
+    "note": "known = every Opus on the page on Dec 21 2026. When the next one ships, add it here in the same PR that sets block_start."
   }
 }

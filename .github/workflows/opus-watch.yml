@@ -1,0 +1,74 @@
+name: opus watch
+
+# Daily: has the next Opus come out? (docs/decisions.md D12) Reads Anthropic's public models page; a new Opus
+# pushes to Lindsay's phone daily until block_start is set. Also checks that the monthly pull is still running.
+on:
+  schedule:
+    - cron: "23 14 * * *"   # 8:23 AM Central
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: read the page and say what it would push, without pushing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: opus-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Look for a new Opus
+        env:
+          PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+          PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY" = "true" ]; then python3 tracker/opus_watch.py --dry-run; else python3 tracker/opus_watch.py; fi
+
+      - name: Check the monthly pull is still running (40 days)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+          PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
+        run: python3 tracker/check_runs.py monthly.yml 40
+
+      - name: Save the watcher's state (only when it changed)
+        if: always()
+        run: |
+          git config user.name "slowdown-tracker bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/opus_watch.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "opus watch: state $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Pushover alert to phone if the watcher itself broke
+        if: failure()
+        env:
+          PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+          PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
+        run: |
+          curl -fsS https://api.pushover.net/1/messages.json \
+            --form-string "token=$PUSHOVER_APP_TOKEN" \
+            --form-string "user=$PUSHOVER_USER_KEY" \
+            --form-string "title=Opus watcher broke" \
+            --form-string "message=The daily Opus watch failed, so it can't tell you when the next Opus ships." \
+            --form-string "url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --form-string "url_title=Open the run"
