@@ -1,6 +1,6 @@
 """Monthly run. Each source runs on its own, so one failure doesn't stop the others.
 
-Usage: python3 tracker/run_all.py [--force] [--only=arxiv|hf|github]
+Usage: python3 tracker/run_all.py [--force] [--only=arxiv|hf|github|forks]
 Without --force, a run that finds this month already done exits quietly (that's
 the 8th-of-the-month contingency run doing nothing because the 1st worked).
 --only reruns one source (and implies --force).
@@ -11,6 +11,7 @@ import traceback
 
 from common import Partial, freeze_baseline_if_due, load_config, months, read_csv, write_csv, write_json
 import pull_arxiv
+import pull_forks
 import pull_github
 import pull_hf
 
@@ -19,6 +20,7 @@ SOURCES = [
     ("hf", "hf_models.csv",
      ["model_id", "org", "country", "created_month", "params", "size_bucket", "kind"], pull_hf.pull),
     ("github", "github.csv", ["month", "repo", "commits", "new_issues"], pull_github.pull),
+    ("forks", "forks.csv", ["month", "repo", "new_forks"], pull_forks.pull),
 ]
 
 

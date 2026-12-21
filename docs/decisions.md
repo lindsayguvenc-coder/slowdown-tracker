@@ -52,3 +52,8 @@ for 1 result (we still read only the total).
 waits for the server's Retry-After time, or at least a minute (longer on each
 retry), instead of 10 seconds. The missing 8 get filled by the next run,
 because a run only re-pulls months it doesn't have plus the newest two.
+
+**D11 (Dec 20, 2026): Hobbyist signal = forks.** Nothing counted hobbyists
+directly, and the block hits all model sizes, so students and hobbyists may
+feel it first. Lindsay chose monthly new-fork counts for nanoGPT and nanochat
+over counting every small Hugging Face upload (millions, mostly noise).

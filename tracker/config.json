@@ -72,6 +72,10 @@
       "EleutherAI/gpt-neox",
       "huggingface/nanotron"
     ],
-    "search_pause_seconds": 2.5
+    "search_pause_seconds": 2.5,
+    "fork_repos": [
+      "karpathy/nanoGPT",
+      "karpathy/nanochat"
+    ]
   }
 }
