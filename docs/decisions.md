@@ -46,3 +46,9 @@ just one source" option to the workflow.
 query got a server error with max_results=0. arXiv's API forum has a report
 of size-dependent server errors on its newer API, so the count query now asks
 for 1 result (we still read only the total).
+
+**D10 (Dec 20, 2026): Wait longer when rate-limited.** Run 5 saved 392 of
+400 arXiv counts; the other 8 got "too many requests" (HTTP 429). A 429 now
+waits for the server's Retry-After time, or at least a minute (longer on each
+retry), instead of 10 seconds. The missing 8 get filled by the next run,
+because a run only re-pulls months it doesn't have plus the newest two.
