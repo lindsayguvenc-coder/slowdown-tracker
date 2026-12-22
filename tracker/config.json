@@ -1,6 +1,6 @@
 {
   "months_back": 24,
-  "block_start": null,
+  "block_start": "2026-12-21",
   "arxiv": {
     "categories": [
       "cs.CL",
@@ -88,9 +88,10 @@
       "opus-4-7",
       "opus-4-8",
       "opus-5",
-      "opus-5-5"
+      "opus-5-5",
+      "opus-5-6"
     ],
     "row_link": "https://claude.ai/artifact/1areNwQuJwy5kA5rtN7e2v#sheet-sht_ngwajaznnd.0~B19-B19",
-    "note": "known = every Opus on the page on Dec 21 2026. When the next one ships, add it here in the same PR that sets block_start."
+    "note": "known = every Opus on the page on Dec 22 2026. When the next one ships, add it here in the same PR that sets block_start."
   }
 }

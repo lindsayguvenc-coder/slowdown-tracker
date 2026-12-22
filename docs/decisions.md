@@ -70,3 +70,11 @@ the monthly pull has no good run in 40 days, the monthly pull pushes if the
 watcher has none in 3. One problem, one push. When the next Opus ships, add it
 to `known` in the same PR that sets `block_start`. Caveat: the name must
 start with "Opus"; a differently named model wouldn't be caught.
+
+**D13 (Dec 22, 2026): The block starts Dec 21, 2026.** Claude Opus 5.6 came
+out that day (Anthropic's Platform release notes, December 21, 2026), with the
+pretraining block in it, so `block_start` is 2026-12-21 and `opus-5-6` joins
+`known`. The "before" is what was pulled from Dec 21, 00:03 to 16:33 UTC: 400
+arXiv counts, 4,933 Hugging Face models, 150 GitHub rows, 50 fork counts.
+Caveat: December 2026 has days from both sides of the block, so it isn't a
+clean "before" month or a clean "after" month.
