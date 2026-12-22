@@ -4929,6 +4929,10 @@ mistralai/NemoChonk-Nano-95B-A7B-Preview,mistralai,other,2026-12,95000000000,10B
 nvidia/Amazon-FMR-Ergo-NVFP4,nvidia,US,2026-12,632030853888,over_100B,derived
 nvidia/DenseReward,nvidia,US,2026-12,,unknown,original
 nvidia/EgoHand-v2-EA,nvidia,US,2026-12,,unknown,derived
+nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16,nvidia,US,2026-12,4116202816,1B_10B,original
+nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF,nvidia,US,2026-12,4000000000,1B_10B,original
+nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4,nvidia,US,2026-12,3055869248,1B_10B,original
 nvidia/Nemotron-Labs-Cascade-3-30B-A3B,nvidia,US,2026-12,31577937344,10B_100B,derived
+nvidia/Qwen4-35B-A3B-FP4-Local,nvidia,US,2026-12,56823261843,10B_100B,derived
 nvidia/Qwen4-35B-A3B-NVFP4,nvidia,US,2026-12,39858509681,10B_100B,derived
 nvidia/asenavln-4b,nvidia,US,2026-12,4441253888,1B_10B,derived

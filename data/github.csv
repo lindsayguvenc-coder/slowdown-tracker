@@ -73,7 +73,7 @@ month,repo,commits,new_issues
 2026-09,pytorch/torchtitan,272,26
 2026-10,pytorch/torchtitan,346,42
 2026-11,pytorch/torchtitan,303,67
-2026-12,pytorch/torchtitan,180,17
+2026-12,pytorch/torchtitan,185,19
 2024-12,NVIDIA/Megatron-LM,98,22
 2025-01,NVIDIA/Megatron-LM,136,18
 2025-02,NVIDIA/Megatron-LM,200,43
@@ -98,7 +98,7 @@ month,repo,commits,new_issues
 2026-09,NVIDIA/Megatron-LM,291,88
 2026-10,NVIDIA/Megatron-LM,342,90
 2026-11,NVIDIA/Megatron-LM,293,151
-2026-12,NVIDIA/Megatron-LM,324,125
+2026-12,NVIDIA/Megatron-LM,345,133
 2024-12,EleutherAI/gpt-neox,3,5
 2025-01,EleutherAI/gpt-neox,0,0
 2025-02,EleutherAI/gpt-neox,3,4
